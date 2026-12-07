@@ -30,7 +30,7 @@
     },
     {
       "path": "/api/cron/rider-documents",
-      "schedule": "15 */6 * * *"
+      "schedule": "0 0 * * *"
     },
     {
       "path": "/api/cron/rider-pay-run",
