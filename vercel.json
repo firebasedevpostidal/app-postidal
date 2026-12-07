@@ -2,31 +2,31 @@
   "crons": [
     {
       "path": "/api/cron/email-deliveries",
-      "schedule": "*/5 * * * *"
+      "schedule": "0 0 * * *"
     },
     {
       "path": "/api/cron/vendor-subscriptions",
-      "schedule": "0 * * * *"
+      "schedule": "0 0 * * *"
     },
     {
       "path": "/api/cron/messaging-outbox",
-      "schedule": "* * * * *"
+      "schedule": "0 0 * * *"
     },
     {
       "path": "/api/cron/messaging-escalations",
-      "schedule": "*/5 * * * *"
+      "schedule": "0 0 * * *"
     },
     {
       "path": "/api/cron/boosts",
-      "schedule": "*/5 * * * *"
+      "schedule": "0 0 * * *"
     },
     {
       "path": "/api/cron/carrier-shipments",
-      "schedule": "* * * * *"
+      "schedule": "0 0 * * *"
     },
     {
       "path": "/api/cron/delivery-dispatch",
-      "schedule": "* * * * *"
+      "schedule": "0 0 * * *"
     },
     {
       "path": "/api/cron/rider-documents",
@@ -34,11 +34,11 @@
     },
     {
       "path": "/api/cron/rider-pay-run",
-      "schedule": "5 * * * *"
+      "schedule": "0 0 * * *"
     },
     {
       "path": "/api/cron/carrier-tracking",
-      "schedule": "*/30 * * * *"
+      "schedule": "0 0 * * *"
     },
     {
       "path": "/api/cron/finance",
@@ -46,11 +46,11 @@
     },
     {
       "path": "/api/cron/orange-money-reconcile",
-      "schedule": "*/15 * * * *"
+      "schedule": "0 0 * * *"
     },
     {
       "path": "/api/cron/mtn-momo-reconcile",
-      "schedule": "*/15 * * * *"
+      "schedule": "0 0 * * *"
     },
     {
       "path": "/api/cron/preorders",
@@ -58,35 +58,35 @@
     },
     {
       "path": "/api/cron/preorder-jobs",
-      "schedule": "*/15 * * * *"
+      "schedule": "0 0 * * *"
     },
     {
       "path": "/api/cron/abandoned-checkouts",
-      "schedule": "*/15 * * * *"
+      "schedule": "0 0 * * *"
     },
     {
       "path": "/api/cron/gateway-disputes",
-      "schedule": "40 * * * *"
+      "schedule": "0 0 * * *"
     },
     {
       "path": "/api/cron/checkout-expiry",
-      "schedule": "*/30 * * * *"
+      "schedule": "0 0 * * *"
     },
     {
       "path": "/api/cron/store-credit",
-      "schedule": "20 * * * *"
+      "schedule": "0 0 * * *"
     },
     {
       "path": "/api/cron/account-emails",
-      "schedule": "* * * * *"
+      "schedule": "0 0 * * *"
     },
     {
       "path": "/api/cron/blog-notifications",
-      "schedule": "* * * * *"
+      "schedule": "0 0 * * *"
     },
     {
       "path": "/api/cron/meta-catalog",
-      "schedule": "* * * * *"
+      "schedule": "0 0 * * *"
     },
     {
       "path": "/api/cron/vendor-payouts",
@@ -102,11 +102,11 @@
     },
     {
       "path": "/api/cron/order-rewards",
-      "schedule": "50 * * * *"
+      "schedule": "0 0 * * *"
     },
     {
       "path": "/api/cron/loyalty",
-      "schedule": "5 * * * *"
+      "schedule": "0 0 * * *"
     }
   ]
 }
