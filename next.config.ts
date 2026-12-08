@@ -32,19 +32,19 @@ const withNextIntl = createNextIntlPlugin({
 });
 
 /**
-- Sent with every response.
+ * Sent with every response.
  *
-- - Framing: only this origin may frame the store. The admin, account pages
--   and checkout could be framed by any site, which could then lay invisible
--   buttons over them (clickjacking). The theme editor and page builder frame
--   same-origin pages, which both rules allow; the maps and videos the store
--   itself frames are not affected.
-- - `nosniff`: a response is only ever used as the type it was sent as.
-- - Referrer: a cross-site request carries the origin, never the path — order,
--   payment and unsubscribe links carry tokens in theirs.
-- - HSTS in production only: browsers ignore it over plain HTTP, and on an
--   https://localhost dev server it would pin localhost to HTTPS for a year.
--   No `includeSubDomains`: the buyer's other subdomains are not ours to bind.
+ * - Framing: only this origin may frame the store. The admin, account pages
+ *   and checkout could be framed by any site, which could then lay invisible
+ *   buttons over them (clickjacking). The theme editor and page builder frame
+ *   same-origin pages, which both rules allow; the maps and videos the store
+ *   itself frames are not affected.
+ * - `nosniff`: a response is only ever used as the type it was sent as.
+ * - Referrer: a cross-site request carries the origin, never the path — order,
+ *   payment and unsubscribe links carry tokens in theirs.
+ * - HSTS in production only: browsers ignore it over plain HTTP, and on an
+ *   https://localhost dev server it would pin localhost to HTTPS for a year.
+ *   No `includeSubDomains`: the buyer's other subdomains are not ours to bind.
  */
 const SECURITY_HEADERS = [
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
@@ -57,8 +57,8 @@ const SECURITY_HEADERS = [
 ];
 
 /**
-- A size set in megabytes in the environment, in bytes. Unset, empty,
-- negative or not a number, `fallback`.
+ * A size set in megabytes in the environment, in bytes. Unset, empty,
+ * negative or not a number, `fallback`.
  */
 function envMegabytes(name: string, fallback: number): number {
   const raw = process.env[name]?.trim();
@@ -72,10 +72,17 @@ const nextConfig: NextConfig = {
   // `.next` for good, so a crawl could fill the disk. See cache-handler.cjs.
   // Resolved from the working directory, which is the project for `next
   // build` and `next start` (and /app in the image).
-  cacheHandler: path.join(process.cwd(), "cache-handler.cjs"),
-  // Memory for those pages and data: PAGE_CACHE_MEMORY_MB, unset 50 (Next's
-  // own default). 0 caches nothing.
-  cacheMaxMemorySize: envMegabytes("PAGE_CACHE_MEMORY_MB", 50),
+  // Not on Vercel: there each function instance would hold its own copy, so a
+  // revalidation after an admin edit would clear only one instance and the
+  // rest would keep serving the old page. Vercel's own ISR cache is shared.
+  ...(process.env.VERCEL
+    ? {}
+    : {
+        cacheHandler: path.join(process.cwd(), "cache-handler.cjs"),
+        // Memory for those pages and data: PAGE_CACHE_MEMORY_MB, unset 50
+        // (Next's own default). 0 caches nothing.
+        cacheMaxMemorySize: envMegabytes("PAGE_CACHE_MEMORY_MB", 50),
+      }),
   // No React Compiler; it was on through 2.3. Measured on this codebase
   // (2026-09-28), it spent about a third of the build's CPU in Babel workers
   // that BUILD_MAX_CPUS does not limit, and added 19–30 KB of compressed
