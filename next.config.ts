@@ -120,6 +120,8 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   experimental: {
+    // Reduce peak memory during Webpack production builds.
+    webpackMemoryOptimizations: true,
     // 16.3 turned the build-time Turbopack cache on by default. Builds here
     // are cold by choice (see the September 2026 build audit): writing the
     // cache made the first build the heaviest, and the CI image and Dokploy
