@@ -32,19 +32,19 @@ const withNextIntl = createNextIntlPlugin({
 });
 
 /**
- * Sent with every response.
+- Sent with every response.
  *
- * - Framing: only this origin may frame the store. The admin, account pages
- *   and checkout could be framed by any site, which could then lay invisible
- *   buttons over them (clickjacking). The theme editor and page builder frame
- *   same-origin pages, which both rules allow; the maps and videos the store
- *   itself frames are not affected.
- * - `nosniff`: a response is only ever used as the type it was sent as.
- * - Referrer: a cross-site request carries the origin, never the path — order,
- *   payment and unsubscribe links carry tokens in theirs.
- * - HSTS in production only: browsers ignore it over plain HTTP, and on an
- *   https://localhost dev server it would pin localhost to HTTPS for a year.
- *   No `includeSubDomains`: the buyer's other subdomains are not ours to bind.
+- - Framing: only this origin may frame the store. The admin, account pages
+-   and checkout could be framed by any site, which could then lay invisible
+-   buttons over them (clickjacking). The theme editor and page builder frame
+-   same-origin pages, which both rules allow; the maps and videos the store
+-   itself frames are not affected.
+- - `nosniff`: a response is only ever used as the type it was sent as.
+- - Referrer: a cross-site request carries the origin, never the path — order,
+-   payment and unsubscribe links carry tokens in theirs.
+- - HSTS in production only: browsers ignore it over plain HTTP, and on an
+-   https://localhost dev server it would pin localhost to HTTPS for a year.
+-   No `includeSubDomains`: the buyer's other subdomains are not ours to bind.
  */
 const SECURITY_HEADERS = [
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
@@ -57,8 +57,8 @@ const SECURITY_HEADERS = [
 ];
 
 /**
- * A size set in megabytes in the environment, in bytes. Unset, empty,
- * negative or not a number, `fallback`.
+- A size set in megabytes in the environment, in bytes. Unset, empty,
+- negative or not a number, `fallback`.
  */
 function envMegabytes(name: string, fallback: number): number {
   const raw = process.env[name]?.trim();
@@ -102,14 +102,20 @@ const nextConfig: NextConfig = {
   env: {
     STORIFY_IMAGE_ORIGINS: imageOriginsForBundle(getEnvRemoteImageDomains()),
   },
-  // No `serverExternalPackages` entry is needed for HTML sanitization any
-  // more. It used to carry `isomorphic-dompurify` and `jsdom`, which had to
-  // stay unbundled because jsdom resolves files relative to its own package at
-  // runtime — and marking them external only moved the problem, since the
-  // build then depended on the host's file tracer copying the right tree.
-  // `lib/sanitize.ts` now uses `sanitize-html`: pure JavaScript, no DOM, no
-  // disk reads, so it bundles like any other module. jsdom remains only as a
-  // devDependency, for the tests that ask for a DOM environment.
+  // Keep heavy server-only modules external so Next.js doesn't bundle and
+  // traverse their full dependency trees during production builds.
+  serverExternalPackages: [
+    "mongoose",
+    "mongodb",
+    "sharp",
+    "@react-pdf/renderer",
+    "fontkit",
+    "nodemailer",
+    "posthog-node",
+    "@aws-sdk/client-s3",
+    "@aws-sdk/s3-request-presigner",
+  ],
+  productionBrowserSourceMaps: false,
   // Skip the tsc pass inside `next build`. On a 373k-LOC codebase the type
   // check needs more heap than Node's default ~4GB cap, which is what made
   // buyer builds die with "JavaScript heap out of memory" even on big
@@ -120,6 +126,7 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   experimental: {
+    serverSourceMaps: false,
     // Reduce peak memory during Webpack production builds.
     webpackMemoryOptimizations: true,
     // 16.3 turned the build-time Turbopack cache on by default. Builds here
@@ -136,7 +143,8 @@ const nextConfig: NextConfig = {
     // workers, not for the production server. Set BUILD_SOURCE_MAPS=true in
     // the build environment when you want them anyway (uploading to an error
     // tracker, or reading a build-time prerender error against the source).
-    turbopackSourceMaps: process.env.BUILD_SOURCE_MAPS === "true",
+    // turbopackSourceMaps: process.env.BUILD_SOURCE_MAPS === "true",
+    turbopackSourceMaps: false,
     // Cap the build's parallelism on memory-constrained servers. Static
     // generation spawns one Node worker per CPU by default; on a busy
     // production host each worker's memory stacks on top of everything
