@@ -133,7 +133,6 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   experimental: {
-    serverSourceMaps: false,
     // Reduce peak memory during Webpack production builds.
     webpackMemoryOptimizations: true,
     // 16.3 turned the build-time Turbopack cache on by default. Builds here
