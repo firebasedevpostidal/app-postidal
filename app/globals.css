@@ -460,6 +460,8 @@
 
 /* Matches the dashboard sidebar's scrollbar (see SidebarContent in components/ui/sidebar.tsx). */
 html {
+  /* No double-tap zoom on touch devices; taps and scrolling are unaffected. */
+  touch-action: manipulation;
   scrollbar-width: thin;
   scrollbar-color: color-mix(in oklab, var(--border) 50%, transparent) transparent;
 }

@@ -160,6 +160,13 @@ export const viewport: Viewport = {
   // `style.color-scheme: dark` on <html> when dark is explicitly chosen, which
   // outranks this declaration.
   colorScheme: "light",
+  // No zoom: stops iOS Safari auto-zooming into a focused input (search,
+  // login, checkout) and Android pinch zoom. iOS still allows a deliberate
+  // pinch — Safari ignores these for accessibility since iOS 10.
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
 };
 
 const getInitialAppSettings = withFallback(
