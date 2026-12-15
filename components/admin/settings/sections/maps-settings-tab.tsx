@@ -250,6 +250,13 @@ export function MapsSettingsTab(props: {
               checked={google?.trafficAware ?? false}
               onCheckedChange={(value) => updateField("maps.google.trafficAware", value)}
             />
+
+            <SettingSwitchItem
+              title={t("google.addressSuggestions.title")}
+              description={t("google.addressSuggestions.description")}
+              checked={maps?.addressSuggestions ?? true}
+              onCheckedChange={(value) => updateField("maps.addressSuggestions", value)}
+            />
           </SettingList>
         </CardContent>
       </Card>

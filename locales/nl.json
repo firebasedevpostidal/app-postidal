@@ -148,7 +148,12 @@
     "saveChanges": "Wijzigingen opslaan",
     "earnPointsItem": "Verdien ongeveer {points, plural, one {# punt} other {# punten}} met dit artikel",
     "earnPointsOrder": "Je verdient ongeveer {points, plural, one {# punt} other {# punten}} met deze bestelling",
-    "earnPointsHint": "Je kunt ze uitgeven na de levering en de retourtermijn."
+    "earnPointsHint": "Je kunt ze uitgeven na de levering en de retourtermijn.",
+    "addressSuggestions": {
+      "label": "Adressuggesties",
+      "failed": "Dat adres kon niet worden geladen. Typ het zelf in.",
+      "notAccepted": "Een adres in {place} kan hier niet worden gebruikt."
+    }
   },
   "nav": {
     "home": "Startpagina",
@@ -4741,6 +4746,10 @@
           "traffic": {
             "title": "Routes met verkeer",
             "description": "Vraag Google om routes met het verkeer van vandaag, zodat bezorgers de reistijd op dit moment zien. Dit kost meer per verzoek: Google rekent deze routes tegen een hoger tarief aan. Elk antwoord wordt hooguit een minuut bewaard. Standaard uit."
+          },
+          "addressSuggestions": {
+            "title": "Adressuggesties",
+            "description": "Stelt adressen voor terwijl iemand in een adresveld typt en vult de rest in met het gekozen adres. Werkt alleen als Google Maps in gebruik is en vereist Places API (New) op de serversleutel. Google rekent per gebruik."
           }
         },
         "delivery": {

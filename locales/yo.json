@@ -158,7 +158,12 @@
     "tags": "Awon aami",
     "earnPointsItem": "Gba nǹkan bí {points, plural, other {# pọ́ìǹtì}} pẹ̀lú ọjà yìí",
     "earnPointsOrder": "Wàá gba nǹkan bí {points, plural, other {# pọ́ìǹtì}} lórí àṣẹ yìí",
-    "earnPointsHint": "O lè lò wọ́n lẹ́yìn ìfijíṣẹ́ àti àkókò ìdápadà."
+    "earnPointsHint": "O lè lò wọ́n lẹ́yìn ìfijíṣẹ́ àti àkókò ìdápadà.",
+    "addressSuggestions": {
+      "label": "Àwọn àbá àdírẹ́sì",
+      "failed": "A kò lè ṣí àdírẹ́sì yẹn. Jọ̀wọ́ tẹ̀ ẹ́ sínú rẹ̀.",
+      "notAccepted": "A kò lè lo àdírẹ́sì tó wà ní {place} níbí."
+    }
   },
   "ui": {
     "dataTable": {
@@ -4930,6 +4935,10 @@
           "traffic": {
             "title": "Àwọn ọ̀nà tí ó ń ronú nípa súnmọ̀mọ́",
             "description": "Béèrè fún àwọn ọ̀nà láti ọ̀dọ̀ Google tí ó ní súnmọ̀mọ́ òní nínú, kí àwọn ẹlẹ́ṣin lè rí àkókò lójú ọ̀nà báyìí. Èyí ń náni jù lọ fún ìbéèrè kọ̀ọ̀kan: Google ń gba owó fún àwọn ọ̀nà wọ̀nyí ní iye tí ó ga jù. A ń pa ìdáhùn kọ̀ọ̀kan mọ́ fún ìṣẹ́jú kan ní ọ̀pọ̀ jù lọ. Ó wà ní pípa lásán."
+          },
+          "addressSuggestions": {
+            "title": "Àwọn àbá àdírẹ́sì",
+            "description": "Ó ń dábàá àdírẹ́sì bí ènìyàn ṣe ń tẹ̀wé nínú ààyè àdírẹ́sì, ó sì ń kún ìyókù láti inú èyí tí wọ́n yàn. Ó ń ṣiṣẹ́ nìkan nígbà tí a bá ń lo Google Maps, ó sì nílò Places API (New) lórí kọ́kọ́rọ́ sáfà. Google ń gba owó gẹ́gẹ́ bí ìlò."
           }
         },
         "delivery": {

@@ -154,7 +154,12 @@
     "all": "Alle",
     "earnPointsItem": "Sammeln Sie ca. {points, plural, one {# Punkt} other {# Punkte}} mit diesem Artikel",
     "earnPointsOrder": "Sie erhalten ca. {points, plural, one {# Punkt} other {# Punkte}} für diese Bestellung",
-    "earnPointsHint": "Sie können sie nach der Lieferung und nach Ablauf der Rückgabefrist einsetzen."
+    "earnPointsHint": "Sie können sie nach der Lieferung und nach Ablauf der Rückgabefrist einsetzen.",
+    "addressSuggestions": {
+      "label": "Adressvorschläge",
+      "failed": "Diese Adresse konnte nicht geladen werden. Bitte geben Sie sie ein.",
+      "notAccepted": "Eine Adresse in {place} kann hier nicht verwendet werden."
+    }
   },
   "wishlist": {
     "title": "Meine Wunschliste",
@@ -6059,6 +6064,10 @@
           "traffic": {
             "title": "Routen mit Verkehr",
             "description": "Frage bei Google Routen mit dem heutigen Verkehr an, damit Fahrer die aktuelle Fahrzeit sehen. Das kostet pro Anfrage mehr: Google berechnet diese Routen zu einem höheren Tarif. Jede Antwort wird höchstens eine Minute gespeichert. Standardmäßig aus."
+          },
+          "addressSuggestions": {
+            "title": "Adressvorschläge",
+            "description": "Schlägt beim Tippen in einem Adressfeld Adressen vor und füllt den Rest aus der gewählten aus. Funktioniert nur, wenn Google Maps verwendet wird, und benötigt Places API (New) für den Serverschlüssel. Google rechnet nach Nutzung ab."
           }
         },
         "delivery": {

@@ -68,6 +68,8 @@ interface AppSettingsContextValue {
   countryAvailability: CountryAvailability;
   /** The store's shipping origin country — what address forms default to. */
   shippingOriginCountry: string;
+  /** Address fields suggest addresses as someone types (Settings → Maps, Google only). */
+  addressSuggestions: boolean;
   /** Example MTN MoMo number for wallet-number placeholders, in the configured OpCo's format. */
   mtnMomoPhoneExample: string;
   logoUrl?: string;
@@ -119,6 +121,7 @@ const defaultAppSettings: AppSettingsContextValue = {
   supportedLanguages: [],
   countryAvailability: { ...DEFAULT_COUNTRY_AVAILABILITY },
   shippingOriginCountry: "",
+  addressSuggestions: false,
   mtnMomoPhoneExample: "231881234567",
   logoUrl: undefined,
   darkModeLogoUrl: undefined,
@@ -197,6 +200,7 @@ export function AppSettingsProvider({
               typeof data.data.shippingOriginCountry === "string"
                 ? data.data.shippingOriginCountry
                 : "",
+            addressSuggestions: data.data.addressSuggestions === true,
             mtnMomoPhoneExample:
               data.data.payment?.mtnMomoPhoneExample ||
               defaultAppSettings.mtnMomoPhoneExample,

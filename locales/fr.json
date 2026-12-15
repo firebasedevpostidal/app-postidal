@@ -155,7 +155,12 @@
     "tags": "Étiquettes",
     "earnPointsItem": "Gagnez environ {points, plural, one {# point} other {# points}} avec cet article",
     "earnPointsOrder": "Vous gagnerez environ {points, plural, one {# point} other {# points}} avec cette commande",
-    "earnPointsHint": "Vous pourrez les dépenser après la livraison et le délai de retour."
+    "earnPointsHint": "Vous pourrez les dépenser après la livraison et le délai de retour.",
+    "addressSuggestions": {
+      "label": "Suggestions d’adresses",
+      "failed": "Cette adresse n’a pas pu être chargée. Veuillez la saisir.",
+      "notAccepted": "Cette adresse ({place}) ne peut pas être utilisée ici."
+    }
   },
   "wishlist": {
     "title": "Ma liste de souhaits",
@@ -6045,6 +6050,10 @@
           "traffic": {
             "title": "Itinéraires avec trafic",
             "description": "Demandez à Google des itinéraires qui tiennent compte du trafic du jour, pour que les livreurs voient le temps de trajet actuel. Cela coûte plus cher par requête : Google facture ces itinéraires à un tarif plus élevé. Chaque réponse est conservée une minute au plus. Désactivé par défaut."
+          },
+          "addressSuggestions": {
+            "title": "Suggestions d’adresses",
+            "description": "Suggère des adresses pendant la saisie dans un champ d’adresse et remplit le reste à partir de celle choisie. Fonctionne uniquement avec Google Maps et nécessite Places API (New) sur la clé serveur. Google facture à l’usage."
           }
         },
         "delivery": {

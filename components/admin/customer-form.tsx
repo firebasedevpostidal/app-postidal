@@ -26,6 +26,7 @@ import {
 import { toast } from "@/components/ui/toast-notification";
 import { useConfirmation } from "@/components/ui/confirmation-dialog";
 import { AdminFormStickyHeader } from "@/components/admin/admin-form-sticky-header";
+import { AddressAutocompleteInput } from "@/components/common/address-autocomplete-input";
 import { CountrySelect } from "@/components/common/country-multi-select";
 import { USER_ACCOUNT_STATUS } from "@/config/app.config";
 
@@ -527,9 +528,17 @@ export function CustomerForm({
 
               <div className="space-y-2">
                 <Label htmlFor="customer-shipping-street">Street</Label>
-                <Input
+                <AddressAutocompleteInput
                   id="customer-shipping-street"
                   value={form.shippingStreet}
+                  country={form.shippingCountry}
+                  onPickAddress={(address) => {
+                    setField("shippingStreet", address.street);
+                    setField("shippingCity", address.city);
+                    setField("shippingState", address.state);
+                    setField("shippingPostalCode", address.postalCode);
+                    setField("shippingCountry", address.country);
+                  }}
                   onChange={(e) => setField("shippingStreet", e.target.value)}
                   placeholder="House, road, area"
                   disabled={readOnly}

@@ -1,6 +1,6 @@
 import { ConflictError } from "@/lib/api/errors";
 import { getSettings } from "@/models/settings.model";
-import { deliveryPinRule, resolveMapsConfig } from "./config";
+import { addressSuggestionsOn, deliveryPinRule, resolveMapsConfig } from "./config";
 import { getMapsService, type MapsService } from "./service";
 import { readPin } from "./pin";
 import type { MapPoint, Place } from "./types";
@@ -11,8 +11,11 @@ import type { MapPoint, Place } from "./types";
  * drag to their door; or they use their current location and the pin names
  * itself. The website and the shopper app both read it here.
  *
- * It exists only while the store uses pins (Settings → Maps, with rider
- * delivery on): otherwise anyone could spend the store's map quota through it.
+ * The website's address fields suggest addresses through the same search and
+ * lookup (components/common/address-autocomplete-input.tsx).
+ *
+ * Search and lookup exist only while the store uses pins (Settings → Maps, with
+ * rider delivery on) or address suggestions; the rest only with pins. Otherwise anyone could spend the store's map quota through it.
  * It never throws for a provider's failure — a search that finds nothing is an
  * empty list, and the shopper types the address as before.
  */
@@ -56,6 +59,15 @@ async function checkoutMaps(): Promise<MapsService> {
   return getMapsService(settings);
 }
 
+/** The maps service for finding an address: with pins on, or address suggestions. */
+async function addressMaps(): Promise<MapsService> {
+  const settings = await getSettings();
+  const config = resolveMapsConfig(settings.maps);
+  const pins = deliveryPinRule(config, Boolean(settings.delivery?.enabled)) !== "off";
+  if (!pins && !addressSuggestionsOn(config)) throw new MapsOffError();
+  return getMapsService(settings);
+}
+
 /** `en-GB` → `en`: the language a provider is asked to answer in. */
 const languageOf = (locale: string | undefined) => (locale ? locale.split("-")[0] : undefined);
 
@@ -64,20 +76,26 @@ export async function searchForCheckout(params: {
   near?: MapPoint;
   country?: string;
   locale?: string;
+  sessionToken?: string;
 }): Promise<PlaceView[]> {
-  const maps = await checkoutMaps();
+  const maps = await addressMaps();
   const found = await maps.search(params.query, {
     limit: 5,
     language: languageOf(params.locale),
     countryCode: params.country,
     near: readPin(params.near),
+    sessionToken: params.sessionToken,
   });
   return found.map(placeView);
 }
 
 /** A search result that came without its point (Google's autocomplete), as a point. */
-export async function placeForCheckout(params: { id: string; locale?: string }): Promise<PlaceView | null> {
-  const place = await (await checkoutMaps()).place(params.id, languageOf(params.locale));
+export async function placeForCheckout(params: {
+  id: string;
+  locale?: string;
+  sessionToken?: string;
+}): Promise<PlaceView | null> {
+  const place = await (await addressMaps()).place(params.id, languageOf(params.locale), params.sessionToken);
   return place ? placeView(place) : null;
 }
 

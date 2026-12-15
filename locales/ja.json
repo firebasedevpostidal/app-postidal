@@ -156,7 +156,12 @@
     "all": "すべて",
     "earnPointsItem": "この商品で約{points, plural, other {#ポイント}}獲得",
     "earnPointsOrder": "このご注文で約{points, plural, other {#ポイント}}獲得できます",
-    "earnPointsHint": "配送と返品期間が過ぎるとご利用いただけます。"
+    "earnPointsHint": "配送と返品期間が過ぎるとご利用いただけます。",
+    "addressSuggestions": {
+      "label": "住所の候補",
+      "failed": "その住所を読み込めませんでした。直接入力してください。",
+      "notAccepted": "{place}の住所はここでは使用できません。"
+    }
   },
   "wishlist": {
     "title": "ほしい物リスト",
@@ -6202,6 +6207,10 @@
           "traffic": {
             "title": "渋滞を考慮したルート",
             "description": "今日の渋滞を含むルートを Google に問い合わせ、ライダーが今の道路上の所要時間を確認できるようにします。リクエストあたりのコストが高くなります。Google はこれらのルートを高い料金で請求します。各回答は最長 1 分間保存されます。デフォルトではオフです。"
+          },
+          "addressSuggestions": {
+            "title": "住所の候補",
+            "description": "住所欄の入力中に候補を表示し、選択した住所から残りの欄を自動入力します。Google マップの使用中のみ動作し、サーバーキーで Places API (New) を有効にする必要があります。Google の料金は従量制です。"
           }
         },
         "delivery": {

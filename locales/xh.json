@@ -160,7 +160,12 @@
     "tags": "Amatag",
     "earnPointsItem": "Fumana malunga {points, plural, one {inqaku #} other {amanqaku #}} ngale mveliso",
     "earnPointsOrder": "Uya kufumana malunga {points, plural, one {inqaku #} other {amanqaku #}} kule oda",
-    "earnPointsHint": "Ungazisebenzisa emva kokuhanjiswa nexesha lokubuyisa."
+    "earnPointsHint": "Ungazisebenzisa emva kokuhanjiswa nexesha lokubuyisa.",
+    "addressSuggestions": {
+      "label": "Iingcebiso zeedilesi",
+      "failed": "Loo dilesi ayikwazanga ukulayishwa. Nceda uyibhale.",
+      "notAccepted": "Idilesi ese-{place} ayinakusetyenziswa apha."
+    }
   },
   "ui": {
     "dataTable": {
@@ -4951,6 +4956,10 @@
           "traffic": {
             "title": "Iindlela ezibhekisa kwitrafikhi",
             "description": "Cela kwi-Google iindlela ezibandakanya itrafikhi yanamhlanje, ukuze abakhweli babone ixesha endleleni ngoku. Oku kuxabisa ngakumbi isicelo ngasinye: i-Google ibiza ezi ndlela ngexabiso eliphezulu. Impendulo nganye igcinwa umzuzu omnye ubuninzi. Kuvaliwe ngokuzenzekelayo."
+          },
+          "addressSuggestions": {
+            "title": "Iingcebiso zeedilesi",
+            "description": "Icebisa iidilesi ngelixa umntu echwetheza kwindawo yedilesi, ize igcwalise okuseleyo ngaleyo ayikhethileyo. Isebenza kuphela xa kusetyenziswa iGoogle Maps, kwaye ifuna iPlaces API (New) kwisitshixo seseva. IGoogle ihlawulisa ngokosetyenziso."
           }
         },
         "delivery": {

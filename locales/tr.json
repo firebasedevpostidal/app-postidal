@@ -3610,6 +3610,10 @@
           "traffic": {
             "title": "Trafiğe duyarlı rotalar",
             "description": "Google'dan bugünkü trafiği içeren rotalar isteyin; kuryeler yoldaki süreyi şu an görsün. Bu istek başına daha pahalıdır: Google bu rotaları daha yüksek tarifeyle faturalandırır. Her yanıt en fazla bir dakika saklanır. Varsayılan olarak kapalı."
+          },
+          "addressSuggestions": {
+            "title": "Adres önerileri",
+            "description": "Adres alanına yazılırken adres önerir ve kalan alanları seçilen adresten doldurur. Yalnızca Google Haritalar kullanımdayken çalışır ve sunucu anahtarında Places API (New) gerektirir. Google kullanıma göre ücretlendirir."
           }
         },
         "delivery": {
@@ -10318,7 +10322,12 @@
     "all": "Tümü",
     "earnPointsItem": "Bu ürünle yaklaşık {points, plural, one {# puan} other {# puan}} kazanın",
     "earnPointsOrder": "Bu siparişle yaklaşık {points, plural, one {# puan} other {# puan}} kazanacaksınız",
-    "earnPointsHint": "Teslimattan ve iade süresinin bitmesinden sonra harcayabilirsiniz."
+    "earnPointsHint": "Teslimattan ve iade süresinin bitmesinden sonra harcayabilirsiniz.",
+    "addressSuggestions": {
+      "label": "Adres önerileri",
+      "failed": "Bu adres yüklenemedi. Lütfen elle yazın.",
+      "notAccepted": "{place} konumundaki bir adres burada kullanılamaz."
+    }
   },
   "checkout": {
     "checkout": "Ödeme",

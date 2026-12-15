@@ -21,6 +21,7 @@ import {
   type StripeCardNumberElement,
   type StripeElements,
 } from "@stripe/stripe-js";
+import { AddressAutocompleteInput } from "@/components/common/address-autocomplete-input";
 import { Input } from "@/components/ui/input";
 import { NumberInput } from "@/components/ui/number-input";
 import { Label } from "@/components/ui/label";
@@ -129,6 +130,7 @@ import { InfoTip } from "@/components/ui/info-tip";
 import { quantizeToCurrency } from "@/lib/intl/money";
 import { buildLoginUrl } from "@/lib/auth/return-path";
 import { cn } from "@/lib/utils";
+import type { PickedAddress } from "@/lib/maps/picked-address";
 import {
   DEFAULT_FREE_SHIPPING_THRESHOLD,
   DEFAULT_ORDER_SHIPPING_COST,
@@ -3768,6 +3770,58 @@ function CheckoutForm({
     />
   );
   /**
+   * The street field, with address suggestions. Choosing one fills the rest of
+   * that address, leaving out the parts the checkout settings hide.
+   */
+  const renderStreetField = (section: "shipping" | "billing") => {
+    const billing = section === "billing";
+    const applyAddress = (address: PickedAddress) => {
+      const put = (name: CheckoutTextFieldName | "country" | "billingCountry", next: string) =>
+        form.setValue(name, next, { shouldDirty: true, shouldValidate: Boolean(next) });
+      put(billing ? "billingCountry" : "country", address.country);
+      put(billing ? "billingAddress" : "address", address.street);
+      put(billing ? "billingCity" : "city", address.city);
+      if (addressFieldShown("postalCode")) {
+        put(billing ? "billingPostalCode" : "postalCode", address.postalCode);
+      }
+      if (addressFieldShown("state")) {
+        put(billing ? "billingState" : "state", address.state);
+      }
+      if (!billing) setSelectedSavedAddressIndex(null);
+    };
+    return (
+      <FormField
+        control={form.control}
+        name={billing ? "billingAddress" : "address"}
+        render={({ field }) => (
+          <FormItem className="space-y-0">
+            <div className="relative">
+              <FormControl>
+                <AddressAutocompleteInput
+                  {...field}
+                  value={field.value || ""}
+                  autoComplete={`${section} address-line1`}
+                  placeholder=" "
+                  className={floatingInputClass}
+                  country={(billing ? watchedBillingCountry : watchedCountry) || ""}
+                  onPickAddress={applyAddress}
+                  onChange={(event) => {
+                    field.onChange(event);
+                    if (!billing) setSelectedSavedAddressIndex(null);
+                  }}
+                />
+              </FormControl>
+              <label className={floatingLabelClass}>
+                {addressFieldLabel("address", t("checkout.address"))}
+              </label>
+            </div>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+    );
+  };
+  /**
    * "Email or mobile phone number" — one field, two channels.
    *
    * An "@" means the shopper typed an address; anything else is read as a
@@ -4796,12 +4850,7 @@ function CheckoutForm({
                       ) : null}
 
                       {/* Address */}
-                      {renderFloatingField(
-                        "address",
-                        addressFieldLabel("address", t("checkout.address")),
-                        "text",
-                        "shipping address-line1",
-                      )}
+                      {renderStreetField("shipping")}
 
                       {/* Apartment */}
                       {addressFieldShown("apartment")
@@ -5718,12 +5767,7 @@ function CheckoutForm({
                                       </div>
                                     ) : null}
 
-                                    {renderFloatingField(
-                                      "billingAddress",
-                                      addressFieldLabel("address", t("checkout.address")),
-                                      "text",
-                                      "billing address-line1",
-                                    )}
+                                    {renderStreetField("billing")}
                                     {addressFieldShown("apartment")
                                       ? renderFloatingField(
                                           "billingApartment",

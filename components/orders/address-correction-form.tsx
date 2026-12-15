@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { AlertTriangle, Loader2, Lock } from "lucide-react";
 import { useFallbackTranslator } from "@/hooks/use-fallback-translator";
+import { AddressAutocompleteInput } from "@/components/common/address-autocomplete-input";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -143,12 +144,27 @@ export function AddressCorrectionForm(props: {
           </span>
         ) : null}
       </Label>
-      <Input
-        id={`address-${key}`}
-        value={form[key]}
-        onChange={set(key)}
-        autoComplete={options.autoComplete}
-      />
+      {key === "street" ? (
+        <AddressAutocompleteInput
+          id={`address-${key}`}
+          value={form.street}
+          onChange={set("street")}
+          autoComplete={options.autoComplete}
+          country={props.address.country || ""}
+          lockedRegion={props.address.state || ""}
+          onPickAddress={({ street, city, postalCode }) => {
+            setForm((current) => ({ ...current, street, city, postalCode }));
+            setRefusal(null);
+          }}
+        />
+      ) : (
+        <Input
+          id={`address-${key}`}
+          value={form[key]}
+          onChange={set(key)}
+          autoComplete={options.autoComplete}
+        />
+      )}
     </div>
   );
 

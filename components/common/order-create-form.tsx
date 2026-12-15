@@ -46,6 +46,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/toast-notification";
 import { useCurrency } from "@/providers/currency-provider";
 import { useAppSettings } from "@/providers/app-settings-provider";
+import { AddressAutocompleteInput } from "@/components/common/address-autocomplete-input";
 import { CountrySelect } from "@/components/common/country-multi-select";
 import {
   defaultCountryForAddressForms,
@@ -989,7 +990,13 @@ export function OrderCreateForm({
                 <Input placeholder="First name" value={shippingAddress.firstName} onChange={(event) => updateAddress("firstName", event.target.value)} />
                 <Input placeholder="Last name" value={shippingAddress.lastName} onChange={(event) => updateAddress("lastName", event.target.value)} />
               </div>
-              <Input placeholder="Street address" value={shippingAddress.street} onChange={(event) => updateAddress("street", event.target.value)} />
+              <AddressAutocompleteInput
+                placeholder="Street address"
+                value={shippingAddress.street}
+                onChange={(event) => updateAddress("street", event.target.value)}
+                country={shippingAddress.country}
+                onPickAddress={(address) => setShippingAddress((current) => ({ ...current, ...address }))}
+              />
               <Input placeholder="Apartment, suite, etc." value={shippingAddress.apartment} onChange={(event) => updateAddress("apartment", event.target.value)} />
               <div className="grid grid-cols-2 gap-2">
                 <Input placeholder="City" value={shippingAddress.city} onChange={(event) => updateAddress("city", event.target.value)} />

@@ -160,7 +160,12 @@
     "saveChanges": "Hifadhi mabadiliko",
     "earnPointsItem": "Pata takriban {points, plural, one {pointi #} other {pointi #}} kwa bidhaa hii",
     "earnPointsOrder": "Utapata takriban {points, plural, one {pointi #} other {pointi #}} kwa oda hii",
-    "earnPointsHint": "Unaweza kuzitumia baada ya kuletewa na muda wa kurejesha bidhaa kuisha."
+    "earnPointsHint": "Unaweza kuzitumia baada ya kuletewa na muda wa kurejesha bidhaa kuisha.",
+    "addressSuggestions": {
+      "label": "Mapendekezo ya anwani",
+      "failed": "Anwani hiyo haikuweza kupakiwa. Tafadhali iandike.",
+      "notAccepted": "Anwani iliyo {place} haiwezi kutumika hapa."
+    }
   },
   "ui": {
     "dataTable": {
@@ -5664,6 +5669,10 @@
           "traffic": {
             "title": "Njia zinazozingatia msongamano",
             "description": "Iombe Google njia zinazojumuisha msongamano wa leo, ili waendeshaji waone muda barabarani sasa hivi. Hii hugharimu zaidi kwa kila ombi: Google hutoza njia hizi kwa kiwango cha juu zaidi. Kila jibu huhifadhiwa kwa dakika moja kwa kiwango cha juu. Imezimwa awali."
+          },
+          "addressSuggestions": {
+            "title": "Mapendekezo ya anwani",
+            "description": "Hupendekeza anwani mtu anapoandika kwenye sehemu ya anwani, na kujaza zilizobaki kutoka kwa aliyochagua. Hufanya kazi tu Google Maps inapotumika, na inahitaji Places API (New) kwenye ufunguo wa seva. Google hutoza kulingana na matumizi."
           }
         },
         "delivery": {

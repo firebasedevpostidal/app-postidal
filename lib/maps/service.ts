@@ -25,7 +25,7 @@ export interface MapsService {
   readonly provider: "osm" | "google";
   readonly config: MapsConfig;
   search(query: string, options?: SearchOptions): Promise<Place[]>;
-  place(id: string, language?: string): Promise<Place | null>;
+  place(id: string, language?: string, sessionToken?: string): Promise<Place | null>;
   reverse(point: MapPoint, language?: string): Promise<Place | null>;
   geocode(query: string, options?: SearchOptions): Promise<Place | null>;
   route(from: MapPoint, to: MapPoint): Promise<RouteSummary | null>;
@@ -126,8 +126,8 @@ export function createMapsService(config: MapsConfig, deps: ServiceDeps = {}): M
     provider: provider.name,
     config,
     search,
-    place: (id, language) =>
-      id ? lookup(places, `place|${tag}|${language ?? ""}|${id}`, () => provider.place(id, language), false) : Promise.resolve(null),
+    place: (id, language, sessionToken) =>
+      id ? lookup(places, `place|${tag}|${language ?? ""}|${id}`, () => provider.place(id, language, sessionToken), false) : Promise.resolve(null),
     reverse: (point, language) =>
       isUsablePoint(point.lat, point.lng)
         ? lookup(places, `reverse|${tag}|${language ?? ""}|${pointKey(point)}`, () => provider.reverse(point, language), false)

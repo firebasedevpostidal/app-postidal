@@ -160,7 +160,12 @@
     "tags": "Mkpado",
     "earnPointsItem": "{points, plural, other {Nweta ihe dị ka akara # site na ngwaahịa a}}",
     "earnPointsOrder": "{points, plural, other {Ị ga-enweta ihe dị ka akara # site n'iwu a}}",
-    "earnPointsHint": "Ị ga-eji ha mgbe e nyechara ngwaahịa na oge iweghachi ya gafechara."
+    "earnPointsHint": "Ị ga-eji ha mgbe e nyechara ngwaahịa na oge iweghachi ya gafechara.",
+    "addressSuggestions": {
+      "label": "Aro adreesị",
+      "failed": "Enweghị ike ibudata adreesị ahụ. Biko dee ya.",
+      "notAccepted": "Enweghị ike iji adreesị dị na {place} ebe a."
+    }
   },
   "ui": {
     "dataTable": {
@@ -5693,6 +5698,10 @@
           "traffic": {
             "title": "Ụzọ na-eburu okporo ụzọ n'uche",
             "description": "Rịọ Google ụzọ ndị gụnyere ọgba aghara okporo ụzọ taa, ka ndị na-agba ịnyịnya hụ oge dị n'okporo ụzọ ugbu a. Nke a na-efu ọtụtụ maka arịrịọ ọ bụla: Google na-akwụ ụgwọ maka ụzọ ndị a n'ọnụ ahịa dị elu. A na-edebe azịza ọ bụla otu nkeji ka ukwuu. Emechiri ya na ndabara."
+          },
+          "addressSuggestions": {
+            "title": "Aro adreesị",
+            "description": "Na-atụ aro adreesị ka mmadụ na-ede n’oghere adreesị, ma jupụta ndị ọzọ site na nke ọ họọrọ. Ọ na-arụ ọrụ naanị mgbe a na-eji Google Maps, ọ chọkwara Places API (New) na igodo sava. Google na-ana ụgwọ dịka ojiji si dị."
           }
         },
         "delivery": {
