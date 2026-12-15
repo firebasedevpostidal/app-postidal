@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Loader2, MapPin } from "lucide-react";
 import { useFallbackTranslator } from "@/hooks/use-fallback-translator";
+import { AddressAutocompleteInput } from "@/components/common/address-autocomplete-input";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -174,11 +175,16 @@ export function PreorderAddressEditor({
               <Label htmlFor="preorder-address-street">
                 {tf("checkout.address", "Street address")}
               </Label>
-              <Input
+              <AddressAutocompleteInput
                 id="preorder-address-street"
                 value={form.street}
                 onChange={set("street")}
                 autoComplete="address-line1"
+                country={address.country || ""}
+                lockedRegion={address.state || ""}
+                onPickAddress={({ street, city, postalCode }) =>
+                  setForm((current) => ({ ...current, street, city, postalCode }))
+                }
               />
             </div>
             <div className="space-y-1">

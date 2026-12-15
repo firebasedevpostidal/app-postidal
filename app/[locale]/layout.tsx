@@ -12,6 +12,7 @@ import { LocaleCookieSync } from "@/components/language/locale-cookie-sync";
 import { NavigationProgress } from "@/components/layout/navigation-progress";
 import { AppProviders } from "@/providers/app-providers";
 import type { InitialAppSettings } from "@/providers/app-settings-provider";
+import { addressSuggestionsOn, resolveMapsConfig } from "@/lib/maps/config";
 import { connectDB } from "@/lib/db";
 import { getSettings } from "@/models/settings.model";
 import { resolveShareSettings } from "@/lib/site-config/share-config";
@@ -217,6 +218,7 @@ const getInitialAppSettings = withFallback(
         // Server-rendered alongside the policy so checkout's address form opens
         // on the store's own country instead of flipping to it on hydration.
         shippingOriginCountry: settings.shipping?.origin?.country || "",
+        addressSuggestions: addressSuggestionsOn(resolveMapsConfig(settings.maps)),
         // Same value /api/settings/public serves; without it here every store
         // would show the fallback number whatever its MTN country.
         mtnMomoPhoneExample: mtnMomoPhoneExample(

@@ -43,7 +43,12 @@ function partsOf(components: AddressComponent[] | undefined) {
   const number = long(find("street_number"));
   const route = long(find("route"));
   const street = [number, route].filter(Boolean).join(" ");
-  const city = long(find("locality", "postal_town", "sublocality", "administrative_area_level_2"));
+  // In this order: Google lists a city's district before the city.
+  const city =
+    long(find("locality")) ??
+    long(find("postal_town")) ??
+    long(find("sublocality")) ??
+    long(find("administrative_area_level_2"));
   const state = long(find("administrative_area_level_1"));
   const postalCode = long(find("postal_code"));
   const country = short(find("country"));
@@ -113,6 +118,7 @@ export function createGoogleProvider(options: GoogleOptions, deps: GoogleDeps = 
         method: "POST",
         body: JSON.stringify({
           input: text,
+          ...(o.sessionToken ? { sessionToken: o.sessionToken } : {}),
           ...(o.language ? { languageCode: o.language } : {}),
           ...(o.countryCode ? { includedRegionCodes: [o.countryCode.toLowerCase()] } : {}),
           ...(o.near && isUsablePoint(o.near.lat, o.near.lng)
@@ -127,8 +133,12 @@ export function createGoogleProvider(options: GoogleOptions, deps: GoogleDeps = 
         .slice(0, limit)
         .map((prediction) => ({ id: prediction.placeId as string, label: prediction.text?.text as string }));
     },
-    async place(id: string, language?: string) {
-      const query = language ? `?languageCode=${encodeURIComponent(language)}` : "";
+    async place(id: string, language?: string, sessionToken?: string) {
+      const params = new URLSearchParams({
+        ...(language ? { languageCode: language } : {}),
+        ...(sessionToken ? { sessionToken } : {}),
+      }).toString();
+      const query = params ? `?${params}` : "";
       const body = (await call(`${PLACES}/places/${encodeURIComponent(id)}${query}`, {
         method: "GET",
         fieldMask: "id,formattedAddress,location,addressComponents",

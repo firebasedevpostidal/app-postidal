@@ -12,6 +12,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { AddressAutocompleteInput } from "@/components/common/address-autocomplete-input";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
@@ -451,9 +452,13 @@ export function AddressManager() {
 
             {/* Street */}
             <div className="relative">
-              <Input
+              <AddressAutocompleteInput
                 id="street"
                 value={formData.street}
+                country={formData.country}
+                onPickAddress={(address) =>
+                  setFormData((current) => ({ ...current, ...address }))
+                }
                 onChange={(e) =>
                   setFormData({ ...formData, street: e.target.value })
                 }

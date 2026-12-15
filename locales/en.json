@@ -170,7 +170,12 @@
     },
     "earnPointsItem": "Earn about {points, plural, one {# point} other {# points}} with this item",
     "earnPointsOrder": "You'll earn about {points, plural, one {# point} other {# points}} on this order",
-    "earnPointsHint": "They're yours to spend after delivery and the return window."
+    "earnPointsHint": "They're yours to spend after delivery and the return window.",
+    "addressSuggestions": {
+      "label": "Address suggestions",
+      "failed": "That address could not be loaded. Please type it in.",
+      "notAccepted": "An address in {place} can’t be used here."
+    }
   },
   "ui": {
     "dataTable": {
@@ -8364,6 +8369,10 @@
           "traffic": {
             "title": "Traffic-aware routes",
             "description": "Ask Google for routes that include today's traffic, so riders see the time on the road right now. This costs more per request: Google bills these routes at a higher rate. Each answer is kept for a minute at most. Off by default."
+          },
+          "addressSuggestions": {
+            "title": "Address suggestions",
+            "description": "Suggest addresses while someone types in an address field, and fill in the rest from the one they choose. Works only with Google Maps in use, and needs Places API (New) on the server key. Google bills it by use."
           }
         },
         "delivery": {

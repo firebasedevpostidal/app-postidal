@@ -436,6 +436,7 @@ export const SETTINGS_SECTION_SCHEMAS = {
         trafficAware: z.boolean().optional(),
       })
       .optional(),
+    addressSuggestions: z.boolean().optional(),
     deliveryPin: z.enum(["off", "optional", "required"]).optional(),
     liveTracking: z.enum(["dispatch_and_customers", "dispatch_only", "off"]).optional(),
     locationHistoryDays: z.number().int().min(1).max(365).optional(),

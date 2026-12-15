@@ -10,21 +10,24 @@ const Query = z.object({
   lng: z.coerce.number().min(-180).max(180).optional(),
   country: z.string().length(2).optional(),
   locale: z.string().max(12).optional(),
+  session: z.string().regex(/^[A-Za-z0-9_-]{1,36}$/).optional(),
 });
 
 /**
- * GET /api/maps/search?q=&lat=&lng=&country=&locale= — the checkout's address
- * search (module spec §11, §19), on the store's map provider. Open to guests,
- * limited by address, and answers only while the store asks for pins.
+ * GET /api/maps/search?q=&lat=&lng=&country=&locale=&session= — the
+ * address search (module spec §11, §19), on the store's map provider. Open to
+ * guests, limited by address (address fields ask as the shopper types), and
+ * answers only while the store asks for pins or suggests addresses.
  */
 export const GET = withApi(
-  { rateLimit: { action: "maps:search", preset: "lenient" } },
+  { rateLimit: { action: "maps:search", preset: "browse" } },
   async ({ request }) => {
     const query = Query.parse(Object.fromEntries(request.nextUrl.searchParams));
     const items = await searchForCheckout({
       query: query.q,
       country: query.country,
       locale: await localeOrDefault(query.locale),
+      sessionToken: query.session,
       ...(query.lat !== undefined && query.lng !== undefined ? { near: { lat: query.lat, lng: query.lng } } : {}),
     });
     return successResponse({ items });

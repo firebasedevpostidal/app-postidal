@@ -39,13 +39,15 @@ export interface SearchOptions {
   countryCode?: string;
   /** Prefer places near this point (the shopper's, or the branch's). */
   near?: MapPoint;
+  /** Groups one address's searches and its lookup into one billed session (Google). */
+  sessionToken?: string;
 }
 
 export interface MapsProvider {
   readonly name: "osm" | "google";
   search(query: string, options: SearchOptions): Promise<Place[]>;
   /** The point behind a search result that came without one (Google's autocomplete). */
-  place(id: string, language?: string): Promise<Place | null>;
+  place(id: string, language?: string, sessionToken?: string): Promise<Place | null>;
   /** The address at a point. */
   reverse(point: MapPoint, language?: string): Promise<Place | null>;
   /** The point an address text is at. */

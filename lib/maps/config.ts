@@ -93,6 +93,8 @@ export interface MapsConfig {
   googleBrowserKey?: string;
   /** Google routes include current traffic (costs more per request); off unless the store chose it. */
   googleTrafficAware: boolean;
+  /** The store wants address fields to suggest addresses; see `addressSuggestionsOn`. */
+  addressSuggestions: boolean;
   deliveryPin: DeliveryPinRule;
   liveTracking: LiveTrackingRule;
   locationHistoryDays: number;
@@ -107,6 +109,7 @@ export function resolveMapsConfig(raw: unknown): MapsConfig {
     provider?: unknown;
     osm?: { tileUrl?: unknown; routingUrl?: unknown; routingKey?: unknown };
     google?: { serverKey?: unknown; browserKey?: unknown; trafficAware?: unknown };
+    addressSuggestions?: unknown;
     deliveryPin?: unknown;
     liveTracking?: unknown;
     locationHistoryDays?: unknown;
@@ -126,6 +129,7 @@ export function resolveMapsConfig(raw: unknown): MapsConfig {
     googleServerKey,
     googleBrowserKey,
     googleTrafficAware: value.google?.trafficAware === true,
+    addressSuggestions: value.addressSuggestions !== false,
     deliveryPin: PINS.includes(value.deliveryPin as DeliveryPinRule) ? (value.deliveryPin as DeliveryPinRule) : "optional",
     liveTracking: TRACKING.includes(value.liveTracking as LiveTrackingRule)
       ? (value.liveTracking as LiveTrackingRule)
@@ -165,6 +169,13 @@ export const deliveryPinRule = (config: MapsConfig, deliveryEnabled: boolean): D
 
 export const liveTrackingRule = (config: MapsConfig, deliveryEnabled: boolean): LiveTrackingRule =>
   deliveryEnabled ? config.liveTracking : "off";
+
+/**
+ * Whether address fields suggest addresses while someone types. Google only:
+ * the public OpenStreetMap search forbids a request per keystroke.
+ */
+export const addressSuggestionsOn = (config: MapsConfig): boolean =>
+  config.addressSuggestions && config.effectiveProvider === "google";
 
 /** The style links a map is given (plan §5.1): the store's own service, or the custom style as the store typed it. */
 export function mapStyleUrls(config: MapsConfig): { styleUrl: string; styleUrlDark: string } | undefined {

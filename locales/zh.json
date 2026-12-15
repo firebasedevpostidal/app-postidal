@@ -159,7 +159,12 @@
     "all": "全部",
     "earnPointsItem": "购买此商品可获得约{points, plural, other {#}}积分",
     "earnPointsOrder": "此订单预计可获得约{points, plural, other {#}}积分",
-    "earnPointsHint": "送达并过了退货期限后即可使用。"
+    "earnPointsHint": "送达并过了退货期限后即可使用。",
+    "addressSuggestions": {
+      "label": "地址建议",
+      "failed": "无法加载该地址，请手动输入。",
+      "notAccepted": "此处不能使用位于{place}的地址。"
+    }
   },
   "wishlist": {
     "title": "我的心愿单",
@@ -6057,6 +6062,10 @@
           "traffic": {
             "title": "考虑路况的路线",
             "description": "向 Google 请求包含当天路况的路线，让骑手看到当前路上所需时间。每次请求费用更高：Google 对这类路线按更高费率计费。每个结果最多保存一分钟。默认关闭。"
+          },
+          "addressSuggestions": {
+            "title": "地址建议",
+            "description": "在地址栏输入时提供地址建议，并根据所选地址自动填写其余内容。仅在使用 Google 地图时有效，且服务器密钥需启用 Places API (New)。Google 按使用量计费。"
           }
         },
         "delivery": {

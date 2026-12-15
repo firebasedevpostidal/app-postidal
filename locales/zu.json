@@ -161,7 +161,12 @@
     "all": "Konke",
     "earnPointsItem": "Thola cishe {points, plural, one {iphuzu #} other {amaphuzu #}} ngalo mkhiqizo",
     "earnPointsOrder": "Uzothola cishe {points, plural, one {iphuzu #} other {amaphuzu #}} kule oda",
-    "earnPointsHint": "Ungazisebenzisa ngemuva kokulethwa nesikhathi sokubuyisa."
+    "earnPointsHint": "Ungazisebenzisa ngemuva kokulethwa nesikhathi sokubuyisa.",
+    "addressSuggestions": {
+      "label": "Iziphakamiso zamakheli",
+      "failed": "Lelo kheli alikwazanga ukulayishwa. Sicela ulibhale.",
+      "notAccepted": "Ikheli elise-{place} alinakusetshenziswa lapha."
+    }
   },
   "ui": {
     "dataTable": {
@@ -4950,6 +4955,10 @@
           "traffic": {
             "title": "Izindlela ezibheka ubuningi bezimoto",
             "description": "Cela i-Google izindlela ezihlanganisa ubuningi bezimoto banamuhla, ukuze abagibeli babone isikhathi emgwaqweni manje. Lokhu kubiza kakhulu ngesicelo ngasinye: i-Google ikhokhisa lezi zindlela ngenani eliphakeme. Impendulo ngayinye igcinwa umzuzu owodwa ngokuphezulu. Kuvaliwe ngokuzenzakalelayo."
+          },
+          "addressSuggestions": {
+            "title": "Iziphakamiso zamakheli",
+            "description": "Iphakamisa amakheli ngenkathi umuntu ethayipha endaweni yekheli, bese igcwalisa okusele ngalelo alikhethile. Isebenza kuphela uma kusetshenziswa i-Google Maps, futhi idinga i-Places API (New) kukhiye weseva. I-Google ikhokhisa ngokusetshenziswa."
           }
         },
         "delivery": {

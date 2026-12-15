@@ -161,7 +161,12 @@
     "tags": "Merke",
     "earnPointsItem": "Verdien ongeveer {points, plural, one {# punt} other {# punte}} met hierdie item",
     "earnPointsOrder": "Jy verdien ongeveer {points, plural, one {# punt} other {# punte}} met hierdie bestelling",
-    "earnPointsHint": "Jy kan hulle spandeer ná aflewering en die terugsendtydperk."
+    "earnPointsHint": "Jy kan hulle spandeer ná aflewering en die terugsendtydperk.",
+    "addressSuggestions": {
+      "label": "Adresvoorstelle",
+      "failed": "Daardie adres kon nie gelaai word nie. Tik dit asseblief in.",
+      "notAccepted": "’n Adres in {place} kan nie hier gebruik word nie."
+    }
   },
   "ui": {
     "dataTable": {
@@ -5414,6 +5419,10 @@
           "traffic": {
             "title": "Roetes met verkeer",
             "description": "Vra Google vir roetes wat vandag se verkeer insluit, sodat bestuurders die tyd op die pad nou kan sien. Dit kos meer per versoek: Google hef hierdie roetes teen 'n hoër tarief. Elke antwoord word hoogstens 'n minuut bewaar. By verstek af."
+          },
+          "addressSuggestions": {
+            "title": "Adresvoorstelle",
+            "description": "Stel adresse voor terwyl iemand in ’n adresveld tik, en vul die res in vanaf die een wat hulle kies. Werk slegs wanneer Google Maps gebruik word, en vereis Places API (New) op die bedienersleutel. Google hef koste volgens gebruik."
           }
         },
         "delivery": {

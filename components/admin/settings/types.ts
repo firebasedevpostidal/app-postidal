@@ -721,6 +721,7 @@ export interface Settings {
     provider?: "osm" | "google";
     osm?: { tileUrl?: string; routingUrl?: string; routingKey?: string | null };
     google?: { serverKey?: string | null; browserKey?: string; trafficAware?: boolean };
+    addressSuggestions?: boolean;
     deliveryPin?: "off" | "optional" | "required";
     liveTracking?: "dispatch_and_customers" | "dispatch_only" | "off";
     locationHistoryDays?: number;

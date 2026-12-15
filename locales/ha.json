@@ -159,7 +159,12 @@
     "all": "Duka",
     "earnPointsItem": "Ka samu kusan {points, plural, one {maki #} other {maki #}} da wannan kayan",
     "earnPointsOrder": "Za ka samu kusan {points, plural, one {maki #} other {maki #}} daga wannan oda",
-    "earnPointsHint": "Za ku iya kashe su bayan isarwa da wa'adin dawo da kaya."
+    "earnPointsHint": "Za ku iya kashe su bayan isarwa da wa'adin dawo da kaya.",
+    "addressSuggestions": {
+      "label": "Shawarwarin adireshi",
+      "failed": "Ba a iya loda wannan adireshin ba. Da fatan za a rubuta shi.",
+      "notAccepted": "Ba za a iya amfani da adireshi a {place} a nan ba."
+    }
   },
   "ui": {
     "dataTable": {
@@ -5652,6 +5657,10 @@
           "traffic": {
             "title": "Hanyoyi masu la'akari da cunkoso",
             "description": "Nemi hanyoyi daga Google da suka haɗa da cunkoson yau, don mahaya su ga lokacin kan hanya a yanzu. Wannan yana ƙara tsada a kowace buƙata: Google tana cajin waɗannan hanyoyi da farashi mafi girma. Ana adana kowace amsa minti ɗaya a mafi yawa. A kashe ta tsohuwa."
+          },
+          "addressSuggestions": {
+            "title": "Shawarwarin adireshi",
+            "description": "Yana ba da shawarar adireshi yayin da wani ke rubutu a filin adireshi, sannan ya cika sauran daga wanda aka zaɓa. Yana aiki ne kawai idan ana amfani da Google Maps, kuma yana buƙatar Places API (New) a maɓallin sabar. Google na caji gwargwadon amfani."
           }
         },
         "delivery": {

@@ -1847,6 +1847,8 @@ export interface IMapsSettings {
      */
     trafficAware?: boolean;
   };
+  /** Address fields suggest addresses while someone types (Google Maps only). */
+  addressSuggestions: boolean;
   /** The map pin the customer drops at checkout, for deliveries by a rider. */
   deliveryPin: DeliveryPinRule;
   liveTracking: LiveTrackingRule;
@@ -3847,6 +3849,7 @@ const SettingsSchema = new Schema<ISettings>(
             ),
             default: () => ({}),
           },
+          addressSuggestions: { type: Boolean, default: true },
           deliveryPin: { type: String, enum: ["off", "optional", "required"], default: "optional" },
           liveTracking: {
             type: String,

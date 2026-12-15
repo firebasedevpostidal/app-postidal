@@ -157,7 +157,12 @@
     "tags": "Etiquetas",
     "earnPointsItem": "Gana unos {points, plural, one {# punto} other {# puntos}} con este artículo",
     "earnPointsOrder": "Ganarás unos {points, plural, one {# punto} other {# puntos}} con este pedido",
-    "earnPointsHint": "Podrás gastarlos tras la entrega y el plazo de devolución."
+    "earnPointsHint": "Podrás gastarlos tras la entrega y el plazo de devolución.",
+    "addressSuggestions": {
+      "label": "Sugerencias de direcciones",
+      "failed": "No se pudo cargar esa dirección. Escríbela, por favor.",
+      "notAccepted": "Aquí no se puede usar una dirección en {place}."
+    }
   },
   "wishlist": {
     "title": "Mi lista de deseos",
@@ -6091,6 +6096,10 @@
           "traffic": {
             "title": "Rutas con tráfico",
             "description": "Pide a Google rutas que incluyan el tráfico de hoy, para que los repartidores vean el tiempo en carretera ahora mismo. Cuesta más por solicitud: Google cobra estas rutas a una tarifa más alta. Cada respuesta se guarda un minuto como máximo. Desactivado de forma predeterminada."
+          },
+          "addressSuggestions": {
+            "title": "Sugerencias de direcciones",
+            "description": "Sugiere direcciones mientras alguien escribe en un campo de dirección y completa el resto con la que elija. Solo funciona con Google Maps en uso y necesita Places API (New) en la clave del servidor. Google cobra por uso."
           }
         },
         "delivery": {

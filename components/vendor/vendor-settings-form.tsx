@@ -27,6 +27,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { AddressAutocompleteInput } from "@/components/common/address-autocomplete-input";
 import { Input } from "@/components/ui/input";
 import { NumberInput } from "@/components/ui/number-input";
 import { Label } from "@/components/ui/label";
@@ -890,8 +891,18 @@ export function VendorSettingsForm({
             <div className="grid gap-4 md:grid-cols-2">
               <div className="space-y-2 md:col-span-2">
                 <Label>{tSafe("vendor.registration.streetLabel", "Street")}</Label>
-                <Input
+                <AddressAutocompleteInput
                   value={settings.vendor.address.street}
+                  country={settings.vendor.address.country}
+                  onPickAddress={(address) =>
+                    setSettings((prev) => ({
+                      ...prev,
+                      vendor: {
+                        ...prev.vendor,
+                        address: { ...prev.vendor.address, ...address },
+                      },
+                    }))
+                  }
                   onChange={(e) =>
                     setSettings((prev) => ({
                       ...prev,

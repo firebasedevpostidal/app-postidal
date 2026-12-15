@@ -53,6 +53,7 @@ import { isCurrentSmtpConfigurationVerified } from "@/lib/email/smtp-verificatio
 import { normalizeCountryAvailability } from "@/lib/intl/country-availability";
 import { liveKeyColors } from "@/lib/storefront/themes/key-colors";
 import { isLoyaltyOn } from "@/lib/customers/loyalty";
+import { addressSuggestionsOn, resolveMapsConfig } from "@/lib/maps/config";
 
 const getPublicSettingsPayload = unstable_cache(
   async () => {
@@ -100,6 +101,8 @@ const getPublicSettingsPayload = unstable_cache(
         ),
         // Where the store ships from, which is what an address form opens on.
         shippingOriginCountry: settings.shipping?.origin?.country || "",
+        // Whether address fields suggest addresses as someone types.
+        addressSuggestions: addressSuggestionsOn(resolveMapsConfig(settings.maps)),
         // Drives the login page's demo-credentials card. Env-derived, so it is
         // constant for the life of the deployment and safe to cache alongside
         // the DB settings.
