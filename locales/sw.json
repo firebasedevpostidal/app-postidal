@@ -13747,6 +13747,8 @@
     },
     "badge": "Kima cha chini {min}",
     "refusal": {
+      "outOfStock": "Hisa haitoshi. Bidhaa hii imeisha kwa sasa.",
+      "onlyAvailable": "Hisa haitoshi. Zimebaki {count} tu.",
       "moqNotMet": "Bidhaa hii huuzwa kwa idadi ya angalau {min}.",
       "incrementInvalid": "Bidhaa hii huuzwa kwa vigawe vya {increment}.",
       "limited": "Unaweza kuagiza hadi {max} tu za bidhaa hii.",

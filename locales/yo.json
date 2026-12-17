@@ -12239,6 +12239,8 @@
     },
     "badge": "Ó kéré jù {min}",
     "refusal": {
+      "outOfStock": "Ọjà kò tó. Ọjà yìí ti tán lọ́wọ́lọ́wọ́.",
+      "onlyAvailable": "Ọjà kò tó. {count} nìkan ló kù.",
       "moqNotMet": "A ń ta ọjà yìí ní iye tó kéré jù {min}.",
       "incrementInvalid": "A ń ta ọjà yìí ní ìlọ́po {increment}.",
       "limited": "O lè bèrè ọjà yìí tó {max} nìkan.",

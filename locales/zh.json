@@ -13477,6 +13477,8 @@
     },
     "badge": "{min} 件起",
     "refusal": {
+      "outOfStock": "库存不足。此商品目前缺货。",
+      "onlyAvailable": "库存不足。仅剩 {count} 件。",
       "moqNotMet": "此商品至少需购买 {min} 件。",
       "incrementInvalid": "此商品按 {increment} 的倍数销售。",
       "limited": "此商品每单最多可购买 {max} 件。",

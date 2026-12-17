@@ -14338,6 +14338,8 @@
     },
     "badge": "Min. {min}",
     "refusal": {
+      "outOfStock": "Yetersiz stok. Bu ürün şu anda stokta yok.",
+      "onlyAvailable": "Yetersiz stok. Yalnızca {count} adet mevcut.",
       "moqNotMet": "Bu ürün en az {min} adet olarak satılır.",
       "incrementInvalid": "Bu ürün {increment} adetin katları halinde satılır.",
       "limited": "Bu üründen en fazla {max} adet sipariş verebilirsiniz.",

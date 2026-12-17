@@ -12404,6 +12404,8 @@
     },
     "badge": "Ubuncinci {min}",
     "refusal": {
+      "outOfStock": "Isitokhwe asanelanga. Le mveliso iphelile okwangoku.",
+      "onlyAvailable": "Isitokhwe asanelanga. Zi-{count} kuphela ezikhoyo.",
       "moqNotMet": "Le mveliso ithengiswa ngobungakanani obungekho ngaphantsi kwe-{min}.",
       "incrementInvalid": "Le mveliso ithengiswa ngokuphindaphindwa kwe-{increment}.",
       "limited": "Ungaodola ubuninzi be-{max} bale mveliso.",

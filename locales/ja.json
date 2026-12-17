@@ -13511,6 +13511,8 @@
     },
     "badge": "最小{min}",
     "refusal": {
+      "outOfStock": "在庫が不足しています。この商品は現在在庫切れです。",
+      "onlyAvailable": "在庫が不足しています。在庫は{count}個のみです。",
       "moqNotMet": "この商品は{min}個以上からの販売です。",
       "incrementInvalid": "この商品は{increment}個単位で販売しています。",
       "limited": "この商品は1回の注文で最大{max}個までです。",
