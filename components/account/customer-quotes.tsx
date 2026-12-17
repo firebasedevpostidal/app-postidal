@@ -12,6 +12,7 @@ import { toast } from "@/components/ui/toast-notification";
 import { useCartActions } from "@/hooks/use-cart";
 import { useLiveResource } from "@/hooks/use-live-resource";
 import { useSuspenseResource } from "@/hooks/use-suspense-resource";
+import { cartChangeErrorText } from "@/lib/cart/order-quantity-copy";
 import { useCurrency } from "@/providers/currency-provider";
 import type { QuoteRequestRow } from "@/lib/quotes/quotes";
 import { shopperQuoteState, type ShopperQuoteState } from "@/lib/quotes/quote-status";
@@ -62,6 +63,7 @@ function formatDate(value?: string) {
 
 export function CustomerQuotes() {
   const t = useTranslations("account.quotesList");
+  const tRoot = useTranslations();
   const router = useRouter();
   const { addItem } = useCartActions();
   const { formatPrice } = useCurrency();
@@ -96,7 +98,11 @@ export function CustomerQuotes() {
       router.push("/checkout");
     } catch (error) {
       toast.error(
-        error instanceof Error && error.message ? error.message : t("addFailed"),
+        cartChangeErrorText(
+          tRoot,
+          error,
+          error instanceof Error && error.message ? error.message : t("addFailed"),
+        ),
       );
       // The likeliest failure is an offer that stopped being valid while the
       // page was open, and the list is what says so.

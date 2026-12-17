@@ -12574,6 +12574,8 @@
     },
     "badge": "Okungenani {min}",
     "refusal": {
+      "outOfStock": "Isitoko asanele. Lo mkhiqizo uphelile okwamanje.",
+      "onlyAvailable": "Isitoko asanele. Kukhona ku-{count} kuphela.",
       "moqNotMet": "Lo mkhiqizo udayiswa ngobuningi obungekho ngaphansi kuka-{min}.",
       "incrementInvalid": "Lo mkhiqizo udayiswa ngokuphindaphindiwe kuka-{increment}.",
       "limited": "Ungaoda okuningi kakhulu okungu-{max} kwalo mkhiqizo.",

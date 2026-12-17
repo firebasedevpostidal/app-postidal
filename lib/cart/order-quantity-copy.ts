@@ -127,9 +127,29 @@ export function orderQuantityRefusalText(
 }
 
 /**
- * What to toast for a failed add or quantity change: the rule in the
- * shopper's words when that is what refused it, else `fallback` (the
- * caller's own wording for any other failure).
+ * A line refused for stock, in the shopper's words, from the server's
+ * `details.stock` (lib/cart/cart-refusal.ts). Null for any other failure.
+ */
+export function stockRefusalText(t: QuantityTranslator, error: unknown): string | null {
+  if (!(error instanceof ApiClientError)) return null;
+  const stock = error.details?.stock as { available?: unknown } | null | undefined;
+  const available = stock?.available;
+  if (typeof available !== "number" || !Number.isFinite(available)) return null;
+  return available > 0
+    ? say(t, "refusal.onlyAvailable", "Insufficient stock. Only {count} available.", {
+        count: available,
+      })
+    : say(
+        t,
+        "refusal.outOfStock",
+        "Insufficient stock. This product is currently out of stock.",
+      );
+}
+
+/**
+ * What to toast for a failed add or quantity change: the quantity rule or the
+ * stock shortage in the shopper's words when that is what refused it, else
+ * `fallback` (the caller's own wording for any other failure).
  */
 export function cartChangeErrorText(
   t: QuantityTranslator,
@@ -137,7 +157,7 @@ export function cartChangeErrorText(
   fallback: string,
 ): string {
   const refusal = quantityRuleRefusalOf(error);
-  if (!refusal) return fallback;
+  if (!refusal) return stockRefusalText(t, error) ?? fallback;
   // Refused past what the line may hold (the merchant's most, the shelf or
   // the cap): the suggestion is that most.
   const most =

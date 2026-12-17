@@ -13750,6 +13750,8 @@
     },
     "badge": "Aƙalla {min}",
     "refusal": {
+      "outOfStock": "Babu isasshen kaya. Wannan kaya ya ƙare a yanzu.",
+      "onlyAvailable": "Babu isasshen kaya. Guda {count} kawai ake da su.",
       "moqNotMet": "Ana sayar da wannan kaya aƙalla guda {min}.",
       "incrementInvalid": "Ana sayar da wannan kaya a ninkin {increment}.",
       "limited": "Za ka iya yin odar wannan kaya har guda {max} kawai.",

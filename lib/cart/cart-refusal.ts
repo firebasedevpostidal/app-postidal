@@ -69,8 +69,9 @@ export type CartQuantityRule = {
  * It is a `ValidationError`, so the web answers it exactly as it always has: a
  * 400 with the message. `reason` and `maxQuantity` are for a caller that
  * reacts to why, and are deliberately not `details`, which the web's error
- * envelope would echo — except a quantity rule's refusal, which the
- * storefront words in the shopper's language from `details.quantityRule`.
+ * envelope would echo — except a quantity rule's refusal and a stock one, which
+ * the storefront words in the shopper's language from `details.quantityRule`
+ * and `details.stock` (lib/cart/order-quantity-copy.ts).
  */
 export class CartRefusal extends ValidationError {
   constructor(
@@ -236,13 +237,21 @@ export function insufficientStock(
         : cartQuantityRule(policy, requestedQuantity, available, lineOf(product, variantId)),
     );
   }
-  return available > 0
-    ? new CartRefusal(
-        "Insufficient stock",
-        "quantity_limited",
-        Math.min(available, CART_LINE_QUANTITY_LIMIT),
-      )
-    : new CartRefusal("Insufficient stock", "out_of_stock");
+  const refusal =
+    available > 0
+      ? new CartRefusal(
+          "Insufficient stock",
+          "quantity_limited",
+          Math.min(available, CART_LINE_QUANTITY_LIMIT),
+        )
+      : new CartRefusal("Insufficient stock", "out_of_stock");
+  // Left out when the shelf does hold what was asked for — a line whose
+  // purchase type changed lands here too, and "Only 50 available" would be a
+  // wrong answer to a request for two.
+  if (available <= 0 || (requestedQuantity !== undefined && requestedQuantity > available)) {
+    refusal.details = { reason: refusal.reason, stock: { available: Math.max(0, available) } };
+  }
+  return refusal;
 }
 
 /**

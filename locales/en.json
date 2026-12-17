@@ -19312,6 +19312,8 @@
     },
     "badge": "Min. {min}",
     "refusal": {
+      "outOfStock": "Insufficient stock. This product is currently out of stock.",
+      "onlyAvailable": "Insufficient stock. Only {count} available.",
       "moqNotMet": "This product is sold in quantities of at least {min}.",
       "incrementInvalid": "This product is sold in multiples of {increment}.",
       "limited": "You can order at most {max} of this product.",

@@ -6,6 +6,8 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/toast-notification";
 import { useCartActions } from "@/hooks/use-cart";
+import { refusalMessage } from "@/lib/api/client";
+import { cartChangeErrorText } from "@/lib/cart/order-quantity-copy";
 import { type ModernProduct } from "@/lib/products/modern-product";
 import { getProductPriceRange } from "@/lib/products/price-display";
 import {
@@ -44,7 +46,8 @@ export function AddAllToCartButton({
     setBusy(true);
     let added = 0;
     let needsChoice = 0;
-    let failed = 0;
+    // Why pieces were refused, each reason said once.
+    const failures = new Set<string>();
     try {
       for (const product of products) {
         if (isQuoteOnlyProduct(product)) continue;
@@ -82,8 +85,12 @@ export function AddAllToCartButton({
               },
             ],
           });
-        } catch {
-          failed += 1;
+        } catch (error) {
+          const reason = cartChangeErrorText(t, error, "");
+          failures.add(
+            refusalMessage(error) ??
+              (reason ? `${product.name}: ${reason}` : t("common.error")),
+          );
         }
       }
     } finally {
@@ -104,9 +111,9 @@ export function AddAllToCartButton({
           : `${needsChoice} need a size or colour — pick them on the product page`,
       );
     }
-    if (added === 0 && needsChoice === 0) {
-      toast.error(t("common.error"));
-    } else if (failed > 0) {
+    if (failures.size > 0) {
+      for (const message of failures) toast.error(message);
+    } else if (added === 0 && needsChoice === 0) {
       toast.error(t("common.error"));
     }
   };

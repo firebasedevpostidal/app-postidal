@@ -12868,6 +12868,8 @@
     },
     "badge": "Opekata mpe {min}",
     "refusal": {
+      "outOfStock": "Ngwaahịa ezughị. Ngwaahịa a agwụla ugbu a.",
+      "onlyAvailable": "Ngwaahịa ezughị. Naanị {count} dị.",
       "moqNotMet": "A na-ere ngwaahịa a ọ dịkarịa ala {min}.",
       "incrementInvalid": "A na-ere ngwaahịa a n'ọtụtụ nke {increment}.",
       "limited": "Ị nwere ike ịtụ naanị ruo {max} n'ime ngwaahịa a.",

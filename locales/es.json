@@ -13742,6 +13742,8 @@
     },
     "badge": "Mín. {min}",
     "refusal": {
+      "outOfStock": "Stock insuficiente. Este producto está agotado en este momento.",
+      "onlyAvailable": "Stock insuficiente. Unidades disponibles: {count}.",
       "moqNotMet": "Este producto se vende en cantidades de al menos {min}.",
       "incrementInvalid": "Este producto se vende en múltiplos de {increment}.",
       "limited": "Puedes pedir como máximo {max} unidades de este producto.",

@@ -12760,6 +12760,8 @@
     },
     "badge": "Min. {min}",
     "refusal": {
+      "outOfStock": "Onvoldoende voorraad. Hierdie produk is tans uit voorraad.",
+      "onlyAvailable": "Onvoldoende voorraad. Net {count} beskikbaar.",
       "moqNotMet": "Hierdie produk word verkoop in hoeveelhede van minstens {min}.",
       "incrementInvalid": "Hierdie produk word verkoop in veelvoude van {increment}.",
       "limited": "Jy kan hoogstens {max} van hierdie produk bestel.",

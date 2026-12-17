@@ -351,16 +351,18 @@ export function throwIfCheckoutRefusal(
 
 /**
  * What a refused payment route says. The reason it names for the payment
- * method is the one the shopper can act on — points or credit that this way of
- * paying cannot take — where its `message` only says "Validation failed:
- * paymentMethod".
+ * method (points or credit that this way of paying cannot take) or for stock
+ * (which product sold out) is the one the shopper can act on, where its
+ * `message` only says "Validation failed: paymentMethod".
  */
 function refusedMessage(
   body: { message?: unknown; errors?: unknown } | null | undefined,
   fallback: string,
 ): string {
-  const reasons = (body?.errors as { paymentMethod?: unknown } | undefined)?.paymentMethod;
-  if (Array.isArray(reasons) && typeof reasons[0] === "string" && reasons[0]) return reasons[0];
+  const errors = body?.errors as { paymentMethod?: unknown; stock?: unknown } | undefined;
+  for (const reasons of [errors?.paymentMethod, errors?.stock]) {
+    if (Array.isArray(reasons) && typeof reasons[0] === "string" && reasons[0]) return reasons[0];
+  }
   return String(body?.message || fallback);
 }
 

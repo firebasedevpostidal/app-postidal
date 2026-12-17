@@ -12158,6 +12158,8 @@
     },
     "badge": "Min. {min}",
     "refusal": {
+      "outOfStock": "Onvoldoende voorraad. Dit product is momenteel niet op voorraad.",
+      "onlyAvailable": "Onvoldoende voorraad. Nog maar {count} beschikbaar.",
       "moqNotMet": "Dit product wordt verkocht in aantallen van minstens {min}.",
       "incrementInvalid": "Dit product wordt verkocht in veelvouden van {increment}.",
       "limited": "Je kunt maximaal {max} stuks van dit product bestellen.",

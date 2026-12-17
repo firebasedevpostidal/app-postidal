@@ -13488,6 +13488,8 @@
     },
     "badge": "Min. {min}",
     "refusal": {
+      "outOfStock": "Nicht genügend Bestand. Dieses Produkt ist derzeit nicht auf Lager.",
+      "onlyAvailable": "Nicht genügend Bestand. Nur {count} verfügbar.",
       "moqNotMet": "Dieses Produkt wird in Mengen ab {min} Stück verkauft.",
       "incrementInvalid": "Dieses Produkt wird in Vielfachen von {increment} verkauft.",
       "limited": "Du kannst höchstens {max} Stück dieses Produkts bestellen.",
